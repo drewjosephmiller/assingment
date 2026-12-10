@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order seasonal comfort food from Juniper & Stone.">
+  <title>Order Online | Juniper & Stone</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="order.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Juniper and Stone home"><span class="brand-mark">J<span>&</span>S</span><span class="brand-name">JUNIPER <i>&</i> STONE<small>CALGARY KITCHEN</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="order.html">Order online</a><a href="index.html#story">Our story</a></nav>
+    <a class="header-order" href="#orderForm">Your order <span>↓</span></a>
+  </header>
+
+  <main class="order-main">
+    <section class="menu-hero">
+      <p class="eyebrow"><span></span> MADE FRESH, JUST FOR YOU</p>
+      <h1>Good things<br><em>are on the menu.</em></h1>
+      <p>Choose your favourites, set your quantities, and we’ll put together a little something delicious.</p>
+      <div class="menu-meta"><span>✳ SEASONAL KITCHEN</span><span>✳ CALGARY, ALBERTA</span><span>✳ PICKUP STYLE ORDER</span></div>
+    </section>
+
+    <form id="orderForm" novalidate>
+      <div class="menu-layout">
+        <section class="menu-items-section">
+          <div class="menu-section-title"><div><p class="eyebrow">THE MENU</p><h2>Made to <em>enjoy.</em></h2></div><p>All prices in CAD</p></div>
+          <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+        </section>
+        <aside class="order-summary" aria-label="Current order summary">
+          <div class="summary-sticky">
+            <p class="eyebrow">YOUR LITTLE FEAST</p>
+            <h2>Your order<span>.</span></h2>
+            <p class="summary-subtitle">Your total updates as you choose.</p>
+            <div id="liveOrder" class="live-order"><p class="empty-order">Your order is waiting to happen.</p></div>
+            <div class="summary-total"><span>Current subtotal</span><strong id="liveSubtotal">$0.00</strong></div>
+            <div class="summary-total"><span>Estimated GST (5%)</span><strong id="liveTax">$0.00</strong></div>
+            <div class="summary-grand"><span>Estimated total</span><strong id="liveTotal">$0.00</strong></div>
+            <p class="summary-note">Final itemized receipt appears after you submit.</p>
+            <button class="button button-dark full-button" type="submit">Generate Receipt <span>↗</span></button>
+            <p id="formError" class="form-error" role="alert"></p>
+          </div>
+        </aside>
+      </div>
+    </form>
+
+    <section class="receipt-section" id="receiptSection" hidden aria-live="polite">
+      <div class="receipt-paper">
+        <div class="receipt-top"><span class="brand-mark">J<span>&</span>S</span><p>JUNIPER & STONE<br><small>CALGARY KITCHEN</small></p></div>
+        <p class="eyebrow">THANK YOU FOR YOUR ORDER</p>
+        <h2>Your receipt<span>.</span></h2>
+        <p class="receipt-date" id="receiptDate"></p>
+        <div id="receiptItems" class="receipt-items"></div>
+        <div class="receipt-calculations">
+          <div><span>Subtotal</span><strong id="receiptSubtotal">$0.00</strong></div>
+          <div><span>GST (5%)</span><strong id="receiptTax">$0.00</strong></div>
+          <div class="receipt-total"><span>TOTAL</span><strong id="receiptTotal">$0.00</strong></div>
+        </div>
+        <p class="receipt-thanks">Made with care. Shared with joy.<br>Thanks for choosing local.</p>
+        <button type="button" class="button button-dark" id="printReceipt">Print / Save as PDF <span>↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">J<span>&</span>S</span><span class="brand-name">JUNIPER <i>&</i> STONE<small>CALGARY KITCHEN</small></span></a>
+      <p>Good food brings us together.<br>We’ll save you a seat.</p>
+      <div class="footer-links"><a href="index.html">Home</a><a href="order.html">Order online</a><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/learning/" target="_blank" rel="noopener">LinkedIn / learning</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Juniper & Stone · Website by Drew</span><span class="weather" id="weatherInfo">Calgary, AB · Loading local weather…</span></div>
+    <p class="attribution">Photography: Unsplash contributors — <a href="https://unsplash.com/" target="_blank" rel="noopener">image source</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>. Replace with each photographer’s name and individual photo link before submission.</p>
+  </footer>
+</body>
+</html>
